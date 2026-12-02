@@ -1,0 +1,10 @@
+credentials.json
+token.json
+.venv/
+__pycache__/
+data/
+.venv-old/
+dashboard.html
+.venv-before-move/
+com.aida.seoagent.plist
+.DS_Store
