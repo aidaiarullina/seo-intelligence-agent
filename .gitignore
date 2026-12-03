@@ -8,3 +8,4 @@ dashboard.html
 .venv-before-move/
 com.aida.seoagent.plist
 .DS_Store
+ga4_token.json
