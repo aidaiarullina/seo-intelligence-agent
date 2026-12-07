@@ -1,9 +1,10 @@
 import csv
 import json
 from pathlib import Path
+from site_config import DATA_DIR
 
 latest = max(
-    Path("data").glob("*/Summary.csv"),
+    DATA_DIR.glob("*/Summary.csv"),
     key=lambda file: file.stat().st_mtime
 )
 

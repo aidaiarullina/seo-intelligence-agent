@@ -6,12 +6,13 @@ from google.auth.transport.requests import Request
 from google.auth.exceptions import RefreshError
 import csv
 from pathlib import Path
+from site_config import GA4_PROPERTY_ID, DATA_DIR
 
 SCOPES = [
     "https://www.googleapis.com/auth/analytics.readonly"
 ]
 
-PROPERTY_ID = "552119640"
+PROPERTY_ID = GA4_PROPERTY_ID
 
 credentials = None
 
@@ -57,7 +58,7 @@ service = build(
 
 
 latest = max(
-    Path("data").glob("*/Summary.csv"),
+    DATA_DIR.glob("*/Summary.csv"),
     key=lambda file: file.stat().st_mtime
 )
 

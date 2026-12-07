@@ -1,0 +1,8 @@
+{
+    "aida_beauty": {
+        "name": "Example Business",
+        "website": "https://example.com/",
+        "gsc_property": "sc-domain:example.com",
+        "ga4_property_id": "123456789"
+    }
+}

@@ -2,9 +2,10 @@ import json
 import csv
 from pathlib import Path
 from html import escape
+from site_config import DATA_DIR, SITE_NAME
 
 latest = max(
-    Path("data").glob("*/Summary.csv"),
+    DATA_DIR.glob("*/Summary.csv"),
     key=lambda file: file.stat().st_mtime
 )
 
@@ -269,7 +270,7 @@ small {{
 <body>
 
 <h1>SEO Intelligence Agent</h1>
-<h3>Aida Beauty — Performance Dashboard</h3>
+<h3>{escape(SITE_NAME)} — Performance Dashboard</h3>
 
 <p>Current: {current["Start Date"]} — {current["End Date"]}</p>
 <p>Previous: {previous["Start Date"]} — {previous["End Date"]}</p>
@@ -298,6 +299,6 @@ small {{
 </html>
 """
 
-Path("dashboard.html").write_text(html, encoding="utf-8")
+(DATA_DIR / "dashboard.html").write_text(html, encoding="utf-8")
 
 print("Dashboard updated successfully!")

@@ -1,6 +1,7 @@
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from datetime import date, timedelta
+from site_config import GSC_PROPERTY, DATA_DIR
 
 SCOPES = [
     "https://www.googleapis.com/auth/webmasters.readonly"
@@ -60,7 +61,7 @@ for site in response.get("siteEntry", []):
 
    
 
-site_url = "sc-domain:aidahairandmakeup.com"
+site_url = GSC_PROPERTY
 
 end_date = date.today() - timedelta(days=3)
 start_date = end_date - timedelta(days=27)
@@ -85,7 +86,7 @@ from datetime import datetime
 previous_end = start_date - timedelta(days=1)
 previous_start = previous_end - timedelta(days=27)
 
-folder = Path("data") / datetime.now().strftime(
+folder = DATA_DIR / datetime.now().strftime(
     "%Y-%m-%d_%H-%M-%S"
 )
 folder.mkdir(parents=True, exist_ok=True)
