@@ -116,6 +116,61 @@ def make_recommendations(filename="recommendations.json"):
         """
 
     return output
+def make_ga4_section():
+
+    if not (folder / "GA4_Summary.csv").exists():
+        return "<p>GA4 data is not available for this report.</p>"
+
+    rows = read_csv("GA4_Summary.csv")
+
+    ga4_current = next(
+        (r for r in rows if r["Period"] == "Current"),
+        {}
+    )
+
+    ga4_previous = next(
+        (r for r in rows if r["Period"] == "Previous"),
+        {}
+    )
+
+    metrics = {
+        "activeUsers": "Active Users",
+        "sessions": "Sessions",
+        "engagementRate": "Engagement Rate",
+        "keyEvents": "Key Events"
+    }
+
+    output = '<div class="cards">'
+
+    for key, label in metrics.items():
+
+        current_value = ga4_current.get(key, "—")
+        previous_value = ga4_previous.get(key, "—")
+
+        output += f"""
+        <div class="card">
+            <p>{label}</p>
+            <div class="value">{escape(current_value)}</div>
+            <small>Previous: {escape(previous_value)}</small>
+        </div>
+        """
+
+    output += "</div>"
+
+    if (folder / "GA4_Traffic.csv").exists():
+        output += make_table(
+            "GA4_Traffic.csv",
+            "Traffic Sources"
+        )
+
+    if (folder / "GA4_LandingPages.csv").exists():
+        output += make_table(
+            "GA4_LandingPages.csv",
+            "Landing Page Performance"
+        )
+
+    return output
+
 
 cards = "".join(
     card(metric) for metric in
@@ -226,6 +281,11 @@ small {{
 {make_table("Queries.csv", "Keyword Performance")}
 {make_table("Pages.csv", "Page Performance")}
 {make_table("Devices.csv", "Device Performance")}
+
+<h2>Google Analytics 4 — Website Performance</h2>
+<p>All traffic channels</p>
+
+{make_ga4_section()}
 
 
 <h2>Automatic SEO Recommendations</h2>

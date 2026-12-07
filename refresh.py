@@ -6,6 +6,7 @@ folder = Path(__file__).resolve().parent
 
 steps = [
     ("Collecting SEO data", "gsc_connection.py"),
+    ("Collecting GA4 data", "ga4_connection.py"),
     ("Analyzing SEO data", "seo_analysis.py"),
     ("Updating dashboard", "dashboard.py")
 ]
