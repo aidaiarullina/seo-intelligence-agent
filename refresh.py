@@ -30,19 +30,26 @@ print(f"Selected website: {sites[args.site]['name']}")
 steps = [
     ("Collecting SEO data", "gsc_connection.py"),
     ("Collecting GA4 data", "ga4_connection.py"),
+    ("Analyzing PageSpeed", "pagespeed_connection.py"),
     ("Analyzing SEO data", "seo_analysis.py"),
     ("Updating dashboard", "dashboard.py")
 ]
 
 for message, script in steps:
 
-    print(f"{message}...")
+    print(f"{message}...", flush=True)
 
-    subprocess.run(
+    result = subprocess.run(
         [sys.executable, script],
         cwd=folder,
-        env=environment,
-        check=True
+        env=environment
     )
+
+    if result.returncode != 0:
+
+        if script == "pagespeed_connection.py":
+            print("Warning: PageSpeed unavailable. Continuing...")
+        else:
+            raise SystemExit(f"Workflow failed: {script}")
 
 print("SEO Intelligence Agent completed successfully!")

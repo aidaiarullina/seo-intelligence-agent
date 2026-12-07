@@ -172,6 +172,24 @@ def make_ga4_section():
 
     return output
 
+def make_pagespeed_section():
+
+    if not (folder / "PageSpeed.csv").exists():
+        return "<p>No PageSpeed data available.</p>"
+
+    output = make_table(
+        "PageSpeed.csv",
+        "Mobile and Desktop Performance"
+    )
+
+    if (folder / "PageSpeed_Issues.csv").exists():
+        output += make_table(
+            "PageSpeed_Issues.csv",
+            "Performance and SEO Opportunities"
+        )
+
+    return output
+
 
 cards = "".join(
     card(metric) for metric in
@@ -287,6 +305,10 @@ small {{
 <p>All traffic channels</p>
 
 {make_ga4_section()}
+<h2>PageSpeed Insights — Technical Performance</h2>
+<p>Simulated Lighthouse performance measurements</p>
+
+{make_pagespeed_section()}
 
 
 <h2>Automatic SEO Recommendations</h2>
