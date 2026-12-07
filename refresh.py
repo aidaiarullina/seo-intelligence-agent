@@ -31,6 +31,7 @@ steps = [
     ("Collecting SEO data", "gsc_connection.py"),
     ("Collecting GA4 data", "ga4_connection.py"),
     ("Analyzing PageSpeed", "pagespeed_connection.py"),
+    ("Analyzing technical SEO", "technical_analysis.py"),
     ("Analyzing SEO data", "seo_analysis.py"),
     ("Updating dashboard", "dashboard.py")
 ]
@@ -47,8 +48,11 @@ for message, script in steps:
 
     if result.returncode != 0:
 
-        if script == "pagespeed_connection.py":
-            print("Warning: PageSpeed unavailable. Continuing...")
+        if script in [
+            "pagespeed_connection.py",
+            "technical_analysis.py"
+        ]:
+            print(f"Warning: {script} unavailable. Continuing...")
         else:
             raise SystemExit(f"Workflow failed: {script}")
 

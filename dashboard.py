@@ -191,6 +191,24 @@ def make_pagespeed_section():
     return output
 
 
+def make_technical_section():
+
+    if not (folder / "Technical_Summary.csv").exists():
+        return "<p>No technical SEO data available.</p>"
+
+    output = make_table(
+        "Technical_Summary.csv",
+        "Technical SEO Overview"
+    )
+
+    if (folder / "Technical_Issues.csv").exists():
+        output += make_table(
+            "Technical_Issues.csv",
+            "Detected Technical Issues"
+        )
+
+    return output
+
 cards = "".join(
     card(metric) for metric in
     ["Clicks", "Impressions", "CTR", "Position"]
@@ -309,6 +327,10 @@ small {{
 <p>Simulated Lighthouse performance measurements</p>
 
 {make_pagespeed_section()}
+<h2>Technical SEO Audit — Screaming Frog</h2>
+<p>Analysis of the latest manually imported crawl report.</p>
+
+{make_technical_section()}
 
 
 <h2>Automatic SEO Recommendations</h2>
