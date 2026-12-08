@@ -9,6 +9,40 @@ A Python-based SEO automation and reporting application that combines organic se
 
 To reduce repetitive SEO reporting tasks and consolidate multiple SEO data sources into a single dashboard.
 
+
+## Real-World Case Study — Aida Beauty
+
+The SEO Intelligence Agent was developed and tested using
+[Aida Beauty](https://www.aidahairandmakeup.com/),
+a hair and makeup services website in Dublin, California.
+
+The project demonstrates how SEO automation can support
+a small local business through:
+
+- Organic search performance monitoring
+- Website traffic and engagement analysis
+- Technical SEO auditing
+- Mobile and desktop performance analysis
+- Automated website crawling
+- Identification of SEO opportunities
+- Prioritized SEO recommendations
+- Weekly performance reporting
+
+### Verified Results
+
+During the final end-to-end test on December 7, 2026:
+
+- Five SEO data sources were successfully processed.
+- Seven website URLs were crawled.
+- Five technical SEO findings were reported.
+- Eight automated recommendations were generated.
+- The HTML dashboard was successfully updated.
+- Background workflow execution was verified.
+
+These results demonstrate the application's functionality,
+rather than confirmed growth in organic traffic.
+
+
 ## Features
 
 - Google Search Console API integration
