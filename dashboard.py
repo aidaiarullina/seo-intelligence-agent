@@ -209,6 +209,16 @@ def make_technical_section():
 
     return output
 
+def make_crawler_section():
+
+    if not (folder / "Crawler_Pages.csv").exists():
+        return "<p>No crawler data available.</p>"
+
+    return make_table(
+        "Crawler_Pages.csv",
+        "Discovered Website Pages"
+    )
+
 cards = "".join(
     card(metric) for metric in
     ["Clicks", "Impressions", "CTR", "Position"]
@@ -331,6 +341,10 @@ small {{
 <p>Analysis of the latest manually imported crawl report.</p>
 
 {make_technical_section()}
+<h2>Automated Python SEO Crawler</h2>
+<p>Lightweight technical monitoring of internal URLs.</p>
+
+{make_crawler_section()}
 
 
 <h2>Automatic SEO Recommendations</h2>

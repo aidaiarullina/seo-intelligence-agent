@@ -94,6 +94,95 @@ for row in read_csv("Pages.csv"):
             "low"
         )
 
+# GA4 analysis
+
+if (folder / "GA4_Summary.csv").exists():
+
+    for row in read_csv("GA4_Summary.csv"):
+
+        if row["Period"] == "Current":
+
+            if float(row["keyEvents"]) == 0:
+                add_recommendation(
+                    "medium",
+                    "No recorded GA4 key events",
+                    f'{row["sessions"]} sessions and zero key events.',
+                    "Verify contact, booking and conversion tracking.",
+                    "medium"
+                )
+
+
+# PageSpeed analysis
+
+if (folder / "PageSpeed.csv").exists():
+
+    for row in read_csv("PageSpeed.csv"):
+
+        score = row.get("Performance", "")
+
+        if score and float(score) < 90:
+            add_recommendation(
+                "medium",
+                f'{row["Device"]} performance opportunity',
+                f'Performance score: {score}/100.',
+                "Review Lighthouse performance findings.",
+                "medium"
+            )
+
+
+# Screaming Frog technical analysis
+
+technical_urls = set()
+
+if (folder / "Technical_Issues.csv").exists():
+
+    for row in read_csv("Technical_Issues.csv"):
+
+        technical_urls.add(row["URL"])
+
+        add_recommendation(
+            row["Priority"].lower(),
+            row["Issue"],
+            f'Imported Screaming Frog report: {row["URL"]}',
+            row["Recommendation"],
+            "medium"
+        )
+
+
+# Python crawler analysis
+
+if (folder / "Crawler_Pages.csv").exists():
+
+    for row in read_csv("Crawler_Pages.csv"):
+
+        status = row.get("Status Code", "")
+        url = row["URL"]
+
+        if status.startswith(("4", "5")) and url not in technical_urls:
+
+            add_recommendation(
+                "medium",
+                f"Crawler detected HTTP {status}",
+                url,
+                "Verify the response and investigate internal references.",
+                "medium"
+            )
+
+
+# Sort recommendations by priority
+
+priority_order = {
+    "high": 0,
+    "medium": 1,
+    "low": 2
+}
+
+recommendations.sort(
+    key=lambda item: priority_order.get(
+        item["priority"], 3
+    )
+)
+
 # Save automatic analysis
 
 output = {

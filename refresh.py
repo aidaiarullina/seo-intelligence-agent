@@ -32,6 +32,7 @@ steps = [
     ("Collecting GA4 data", "ga4_connection.py"),
     ("Analyzing PageSpeed", "pagespeed_connection.py"),
     ("Analyzing technical SEO", "technical_analysis.py"),
+    ("Crawling website", "seo_crawler.py"),
     ("Analyzing SEO data", "seo_analysis.py"),
     ("Updating dashboard", "dashboard.py")
 ]
@@ -50,7 +51,8 @@ for message, script in steps:
 
         if script in [
             "pagespeed_connection.py",
-            "technical_analysis.py"
+            "technical_analysis.py",
+            "seo_crawler.py"
         ]:
             print(f"Warning: {script} unavailable. Continuing...")
         else:
