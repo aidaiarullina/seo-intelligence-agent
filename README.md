@@ -1,77 +1,156 @@
+
 # SEO Intelligence Agent
 
-An SEO automation application combining Python,
-Google Search Console API, rule-based analysis,
-and AI-assisted SEO recommendations.
+Version 2.0
+
+A Python-based SEO automation and reporting application that combines organic search performance, website analytics, technical SEO auditing, website crawling, and automated recommendations.
+
+## Project Objective
+
+To reduce repetitive SEO reporting tasks and consolidate multiple SEO data sources into a single dashboard.
 
 ## Features
 
 - Google Search Console API integration
-- OAuth 2.0 read-only authorization
-- Automated SEO data collection
-- Comparative 28-day performance analysis
-- Keyword, page, and device reporting
-- Historical report storage
-- Automated SEO recommendations
-- AI-assisted SEO analysis
+- Google Analytics 4 API integration
+- PageSpeed Insights API integration
+- Screaming Frog CSV import
+- Custom Python website crawler
+- Multi-website configuration
+- Current vs previous 28-day performance comparison
+- Keyword, page and device performance analysis
+- Traffic and engagement analysis
+- Mobile and desktop performance analysis
+- Technical SEO issue detection
+- Rule-based SEO recommendations
+- AI-assisted recommendations through manual review
 - HTML performance dashboard
-- One-command workflow execution
-- Local weekly scheduled reporting
+- Historical report storage
+- Automated workflow execution
+- macOS scheduling support
+- Workflow error handling
 
-## Technologies
+## Data Sources
 
-Python, HTML, CSS, REST API, OAuth 2.0,
-CSV, JSON, Git, Google Search Console,
-ChatGPT and Screaming Frog.
+| Source | Purpose |
+|---|---|
+| Google Search Console | Organic search performance |
+| Google Analytics 4 | Traffic, engagement and key events |
+| PageSpeed Insights | Lighthouse performance and SEO analysis |
+| Screaming Frog | Imported technical SEO audit data |
+| Python Crawler | Automated HTML page inspection |
 
 ## Project Structure
 
-| File | Purpose |
-|---|---|
-| gsc_connection.py | Collects SEO data |
-| seo_analysis.py | Generates rule-based recommendations |
-| dashboard.py | Creates the HTML dashboard |
-| refresh.py | Coordinates the automated workflow |
-| requirements.txt | Python dependencies |
+- gsc_connection.py — Search Console data collection
+- ga4_connection.py — Google Analytics data collection
+- pagespeed_connection.py — Website performance analysis
+- technical_analysis.py — Technical SEO report analysis
+- seo_crawler.py — Website crawling
+- seo_analysis.py — Automated SEO recommendations
+- dashboard.py — HTML dashboard generation
+- refresh.py — Complete workflow orchestration
+- site_config.py — Website configuration
+- sites.example.json — Example website configuration
+- requirements.txt — Python dependencies
 
-## Getting Started
+## Installation
 
-Requires Python 3.13 and access to a verified
-Google Search Console property.
+Python 3.13 recommended.
+
+Create a virtual environment:
+
+    python3 -m venv .venv
+    source .venv/bin/activate
 
 Install dependencies:
 
-```bash
-python -m pip install -r requirements.txt
-```
+    python -m pip install -r requirements.txt
 
-Configure Google Cloud OAuth credentials and
-set your Search Console property in gsc_connection.py.
+Copy the example website configuration:
 
-Run the application:
+    cp sites.example.json sites.json
 
-```bash
-python refresh.py
-```
+Configure sites.json with your website, Search Console property and GA4 property ID.
 
-Open dashboard.html to view the generated report.
+Configure Google OAuth credentials and enable the required Google APIs.
+
+Store the PageSpeed Insights API key locally in pagespeed_key.txt.
+
+For Screaming Frog analysis, export internal_all.csv into:
+
+    data/aida_beauty/technical_input/
+
+Use the corresponding website identifier for other projects.
+
+## Running the Application
+
+    python refresh.py --site aida_beauty
+
+The application collects data, performs analysis, generates recommendations and updates the dashboard.
+
+## Workflow
+
+1. Select website configuration.
+2. Collect Google Search Console data.
+3. Collect Google Analytics 4 data.
+4. Analyze website performance using PageSpeed Insights.
+5. Analyze imported Screaming Frog data.
+6. Crawl website pages.
+7. Generate SEO recommendations.
+8. Update the HTML dashboard.
+9. Save historical reports.
 
 ## Security
 
-- Read-only Google Search Console access.
-- Credentials and authorization tokens are excluded from Git.
-- Private SEO reports are stored locally.
-- No automatic website modifications.
+- Read-only Google OAuth permissions.
+- Local credential and token storage.
+- API keys excluded from version control.
+- Private website configurations excluded from GitHub.
+- Analytics reports excluded from GitHub.
+- Website analysis does not modify the live website.
 
-## Current Limitations
+## QA Validation
 
-- Advanced AI recommendations are manually imported.
-- Scheduled reporting requires a running Mac and valid authorization.
-- Technical SEO analysis uses separate Screaming Frog exports.
-- SEO recommendations require human review.
+Test date: December 7, 2026
+
+Test website: Aida Beauty
+
+- Python syntax validation: Passed
+- Dependency validation: Passed
+- Google API integrations: Passed
+- Technical SEO analysis: Passed
+- Website crawler: Passed
+- Recommendation generation: Passed
+- Dashboard generation: Passed
+- End-to-end workflow: Passed
+
+Latest test results:
+
+- 7 crawled URLs
+- 5 technical findings
+- 8 automated recommendations
+
+## Limitations
+
+- Google data requires authorized property access.
+- API quotas and authentication requirements apply.
+- Screaming Frog reports require manual export.
+- The Python crawler has a limited crawl scope and does not render JavaScript.
+- Automated recommendations require human validation.
+- Multi-website configuration is implemented but currently tested on one website.
+- Scheduled execution requires local macOS configuration and valid credentials.
+
+## Technologies
+
+Python, Google APIs, OAuth 2.0, REST APIs, CSV, JSON, HTML, CSS, Git and GitHub.
 
 ## Author
 
-Aida
+Aida Iarullina
 
-SEO Specialist | SEO Automation | Software Quality Assurance
+SEO Specialist | SEO Automation | Technical SEO | Web Analytics
+
+## Development Status
+
+Version 2.0 — End-to-end workflow tested successfully.
